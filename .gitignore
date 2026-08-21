@@ -1,0 +1,5 @@
+# Scratch and session artifacts
+.superpowers/
+.playwright-mcp/
+console-warnings.log
+*.png

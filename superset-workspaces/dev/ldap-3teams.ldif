@@ -1,0 +1,141 @@
+# Final-state fixture: departments + fixed superset group vocabulary.
+# No per-team role groups (v1, retired) and no ws-* override groups.
+# Apply with: ldapadd -x -D "cn=admin,dc=example,dc=com" -w change-me-ldap-password -f ldap-3teams.ldif
+
+dn: cn=hr,ou=groups,dc=example,dc=com
+changetype: modify
+add: uniqueMember
+uniqueMember: uid=hreditor,ou=people,dc=example,dc=com
+uniqueMember: uid=hrviewer,ou=people,dc=example,dc=com
+
+dn: cn=finance,ou=groups,dc=example,dc=com
+changetype: add
+objectClass: groupOfUniqueNames
+objectClass: top
+cn: finance
+uniqueMember: uid=fineditor,ou=people,dc=example,dc=com
+uniqueMember: uid=finviewer,ou=people,dc=example,dc=com
+uniqueMember: uid=finadmin,ou=people,dc=example,dc=com
+
+dn: cn=retail,ou=groups,dc=example,dc=com
+changetype: add
+objectClass: groupOfUniqueNames
+objectClass: top
+cn: retail
+uniqueMember: uid=retaileditor,ou=people,dc=example,dc=com
+uniqueMember: uid=retailviewer,ou=people,dc=example,dc=com
+
+dn: uid=hreditor,ou=people,dc=example,dc=com
+changetype: add
+objectClass: inetOrgPerson
+objectClass: top
+uid: hreditor
+cn: hreditor
+sn: Editor
+mail: hreditor@example.com
+userPassword: change-me-ldap-password
+
+dn: uid=hrviewer,ou=people,dc=example,dc=com
+changetype: add
+objectClass: inetOrgPerson
+objectClass: top
+uid: hrviewer
+cn: hrviewer
+sn: Viewer
+mail: hrviewer@example.com
+userPassword: change-me-ldap-password
+
+dn: uid=fineditor,ou=people,dc=example,dc=com
+changetype: add
+objectClass: inetOrgPerson
+objectClass: top
+uid: fineditor
+cn: fineditor
+sn: Editor
+mail: fineditor@example.com
+userPassword: change-me-ldap-password
+
+dn: uid=finviewer,ou=people,dc=example,dc=com
+changetype: add
+objectClass: inetOrgPerson
+objectClass: top
+uid: finviewer
+cn: finviewer
+sn: Viewer
+mail: finviewer@example.com
+userPassword: change-me-ldap-password
+
+dn: uid=finadmin,ou=people,dc=example,dc=com
+changetype: add
+objectClass: inetOrgPerson
+objectClass: top
+uid: finadmin
+cn: finadmin
+sn: Admin
+mail: finadmin@example.com
+userPassword: change-me-ldap-password
+
+dn: uid=retaileditor,ou=people,dc=example,dc=com
+changetype: add
+objectClass: inetOrgPerson
+objectClass: top
+uid: retaileditor
+cn: retaileditor
+sn: Editor
+mail: retaileditor@example.com
+userPassword: change-me-ldap-password
+
+dn: uid=retailviewer,ou=people,dc=example,dc=com
+changetype: add
+objectClass: inetOrgPerson
+objectClass: top
+uid: retailviewer
+cn: retailviewer
+sn: Viewer
+mail: retailviewer@example.com
+userPassword: change-me-ldap-password
+
+dn: uid=newhire,ou=people,dc=example,dc=com
+changetype: add
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+uid: newhire
+cn: New Hire
+sn: Hire
+mail: newhire@example.com
+userPassword: change-me-ldap-password
+
+dn: cn=superset-viewer,ou=groups,dc=example,dc=com
+changetype: add
+objectClass: groupOfUniqueNames
+objectClass: top
+cn: superset-viewer
+uniqueMember: uid=hrviewer,ou=people,dc=example,dc=com
+uniqueMember: uid=finviewer,ou=people,dc=example,dc=com
+uniqueMember: uid=retailviewer,ou=people,dc=example,dc=com
+uniqueMember: uid=test2,ou=people,dc=example,dc=com
+
+dn: cn=superset-editor,ou=groups,dc=example,dc=com
+changetype: add
+objectClass: groupOfUniqueNames
+objectClass: top
+cn: superset-editor
+uniqueMember: uid=hreditor,ou=people,dc=example,dc=com
+uniqueMember: uid=fineditor,ou=people,dc=example,dc=com
+uniqueMember: uid=retaileditor,ou=people,dc=example,dc=com
+uniqueMember: uid=test1,ou=people,dc=example,dc=com
+uniqueMember: uid=test3,ou=people,dc=example,dc=com
+
+dn: cn=superset-ws-admin,ou=groups,dc=example,dc=com
+changetype: add
+objectClass: groupOfUniqueNames
+objectClass: top
+cn: superset-ws-admin
+uniqueMember: uid=finadmin,ou=people,dc=example,dc=com
+
+dn: cn=hr,ou=groups,dc=example,dc=com
+changetype: modify
+add: uniqueMember
+uniqueMember: uid=newhire,ou=people,dc=example,dc=com

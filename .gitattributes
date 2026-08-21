@@ -1,0 +1,4 @@
+# Bind-mounted shell scripts run inside the smoke container (dash) and
+# must never carry CRLF — git's autocrlf would otherwise rewrite them on
+# checkout and break the container entrypoint.
+*.sh text eol=lf

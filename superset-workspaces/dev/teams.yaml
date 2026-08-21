@@ -1,0 +1,34 @@
+version: 2
+superset_groups:
+  - group_dn: cn=superset-viewer,ou=groups,dc=example,dc=com
+    role: viewer
+  - group_dn: cn=superset-editor,ou=groups,dc=example,dc=com
+    role: editor
+  - group_dn: cn=superset-ws-admin,ou=groups,dc=example,dc=com
+    role: admin
+teams:
+  starrocks:
+    title: StarRocks
+    description: StarRocks department
+    ldap_org_group: cn=starrocks,ou=groups,dc=example,dc=com
+    workspaces:
+      - starrocks-main
+  hr:
+    title: HR
+    description: HR department
+    ldap_org_group: cn=hr,ou=groups,dc=example,dc=com
+    workspaces:
+      - hr-selfservice
+  finance:
+    title: Finance
+    description: Finance department
+    ldap_org_group: cn=finance,ou=groups,dc=example,dc=com
+    workspaces:
+      - finance-reporting
+      - finance-ops
+  retail:
+    title: Retail
+    description: Retail department
+    ldap_org_group: cn=retail,ou=groups,dc=example,dc=com
+    workspaces:
+      - retail-dashboards

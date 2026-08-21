@@ -1,0 +1,39 @@
+[project]
+name = "enterprise-workspaces"
+version = "0.1.0"
+description = "Enterprise workspaces + access management as code for Apache Superset"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "apache-superset-core>=0.1.0",
+    "flask-appbuilder>=5.2.2",
+    "marshmallow>=3.20",
+    "SQLAlchemy>=1.4",
+    "alembic>=1.12",
+    "PyYAML>=6.0",
+    "ldap3>=2.9",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.apache_superset_extensions.build]
+# Files to include in the extension build/bundle
+include = [
+    "src/enterprise/workspaces/**/*.py",
+]
+exclude = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

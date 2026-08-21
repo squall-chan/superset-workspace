@@ -1,0 +1,131 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+/*
+ * Workspace picker styling — mirrors the host SPA's welcome-page
+ * dashboard cards (section header with nav-right actions, bordered
+ * hoverable cards with a title row + status chip + footer line).
+ * Light/dark values follow the host "system" theme.
+ */
+
+.ws-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.ws-section-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ws-text-secondary, rgba(0, 0, 0, 0.85));
+}
+
+.ws-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Team/ungrouped picker sections below the main header. */
+.ws-picker-section {
+  margin-bottom: 8px;
+}
+
+/* "+ Create" button — mirrors the welcome page's secondary button. */
+.ws-secondary-btn.ant-btn-default {
+  background: #e6f4f4;
+  border-color: transparent;
+  color: #25809b;
+}
+
+.ws-card .ant-card-body {
+  padding: 16px;
+}
+
+/* Mirrors the host's welcome dashboard cards, which use ``colorBorder``
+   for the card outline instead of the antd default. */
+.ws-card.ant-card-bordered {
+  border-color: #d9d9d9;
+}
+
+.ws-card .ant-card-meta-title {
+  margin-bottom: 8px;
+}
+
+.ws-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ws-card-title {
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  color: #25809b;
+  border-radius: 6px;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+.ws-card-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ws-card-footer {
+  font-size: 14px;
+  color: var(--ws-text-tertiary, rgba(0, 0, 0, 0.45));
+}
+
+@media (prefers-color-scheme: dark) {
+  .ws-section-title {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Welcome "+ Dashboard" secondary button (dark theme). */
+  .ws-secondary-btn.ant-btn-default {
+    background: #1a3a44;
+    border-color: transparent;
+    color: #2893b3;
+  }
+
+  .ws-card-footer {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .ws-card.ant-card-bordered {
+    border-color: #424242;
+  }
+}

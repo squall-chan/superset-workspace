@@ -1,0 +1,24 @@
+[project]
+name = "superset-ws"
+version = "0.1.0"
+description = "Manage Apache Superset workspaces, users and assets as code"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "click>=8.1",
+    "alembic>=1.12",
+    "SQLAlchemy>=1.4",
+    "PyYAML>=6.0",
+    "enterprise-workspaces @ file:../backend",
+]
+
+[project.scripts]
+superset-ws = "superset_ws.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

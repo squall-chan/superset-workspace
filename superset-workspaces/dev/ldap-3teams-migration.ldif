@@ -1,0 +1,33 @@
+# One-shot migration: retire the v1 per-team role groups and the
+# per-workspace override group (superset vocabulary v2 replaces them).
+# Apply with: ldapmodify -x -D "cn=admin,dc=example,dc=com" -w change-me-ldap-password -f ldap-3teams-migration.ldif
+
+dn: cn=starrocks-viewer,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=starrocks-editor,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=hr-viewer,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=hr-editor,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=ws-hr-selfservice-admin,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=finance-viewer,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=finance-editor,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=finance-admin,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=retail-viewer,ou=groups,dc=example,dc=com
+changetype: delete
+
+dn: cn=retail-editor,ou=groups,dc=example,dc=com
+changetype: delete

@@ -1,0 +1,28 @@
+# Phase 0 smoke test: Superset 6.1.0 with the Workspaces extension loaded.
+#
+# The .supx bundle is scanned from EXTENSIONS_PATH (set in superset_config.py).
+# The 6.1.0 image no longer bootstraps the DB by default, so we wrap
+# docker-init.sh + run-server.sh (see run-smoke.sh).
+#
+# Boot:  docker compose -f docker-compose.smoke.yml up -d
+# Check: open http://localhost:8089/login (admin/admin), then
+#        GET /api/v1/extensions/ should list enterprise.workspaces
+services:
+  superset:
+    image: apache/superset:6.1.0
+    container_name: superset-ws-smoke
+    command: ["sh", "/app/run-smoke.sh"]
+    environment:
+      SUPERSET_FEATURE_ENABLE_EXTENSIONS: "True"
+      SUPERSET_SECRET_KEY: "smoke-test-only-not-for-prod-9f3a2c"
+    ports:
+      - "8089:8088"
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./extensions:/app/extensions:ro
+      - ./run-smoke.sh:/app/run-smoke.sh:ro
+      - superset_home:/app/superset_home
+    restart: unless-stopped
+
+volumes:
+  superset_home:
